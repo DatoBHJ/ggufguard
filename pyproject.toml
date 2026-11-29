@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ggufguard"
+version = "0.1.0"
+description = "Static security scanner for GGUF model files: trailing-byte payloads, poisoned chat templates, tokenizer anomalies, campaign signatures. No execution, stdlib-only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ggufguard contributors" }]
+keywords = ["gguf", "llm", "security", "malware", "huggingface", "supply-chain", "scanner"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []  # stdlib-only by design: zero supply-chain surface for the scanner itself
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff", "mypy"]
+
+[project.scripts]
+ggufguard = "ggufguard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ggufguard"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

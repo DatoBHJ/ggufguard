@@ -1,0 +1,16 @@
+# ggufguard — no execution, static analysis only
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# never commit local model files or quarantine contents
+*.gguf
+quarantine/

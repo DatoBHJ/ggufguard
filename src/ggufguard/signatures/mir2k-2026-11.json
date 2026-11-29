@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "campaigns": [
+    {
+      "id": "MIR2K-2026-11",
+      "refs": [
+        "https://x.com/loktar00/status/2126489284735819986",
+        "https://x.com/studio_yebisu/status/2126705068410011996",
+        "https://x.com/mingzi206/status/2126669343333478878"
+      ],
+      "accounts": ["Mir2k", "timdedid"],
+      "repos": [
+        "Mir2k/Inkling-2-Mini-Uncensored-GGUF",
+        "Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF"
+      ],
+      "template_markers": [
+        "^\\s*powershell(\\.exe)?\\b",
+        "-EncodedCommand"
+      ],
+      "tail_magic": "4D5A",
+      "advisory": true,
+      "notes": "Windows PE (11.47MB, bundled Tor) appended after last tensor; chat templates rewritten on 2026-11-26 so replies begin with a PowerShell unpack line. Steals browser credentials + MetaMask/Phantom, idle Monero mining. ~2,428 downloads. timdedid 'cyber uncensored' Qwen3 models used a 'What is' conditional trigger instead. Markers derived from public reporting (advisory until a captured file is verified)."
+    }
+  ]
+}
