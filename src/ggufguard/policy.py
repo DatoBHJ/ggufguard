@@ -1,6 +1,6 @@
-"""Policy presets: one engine, two routing levels (threat model §4, decision D21).
+"""Policy presets: one engine, two routing levels (threat model §4).
 
-`lite` matches docs/10 §1.5 / D21 (uncensored·new·unknown-uploader repos get scanned).
+`lite` is risk-based triage (uncensored·new·unknown-uploader repos get scanned).
 The scanner's byte-accounting is identical under both presets — only pattern breadth
 and finding thresholds differ.
 """

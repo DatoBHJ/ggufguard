@@ -48,7 +48,7 @@ Exit codes: 0 clean · 1 suspicious · 2 malicious · 3 parse error — CI and s
 6. **Signature lookup** — campaign signatures (repo patterns, template markers, size fingerprints).
 7. **Verdict** — aggregate findings under the active policy; write JSON report; exit accordingly.
 
-## 4. Policy routing (lite default, per D21)
+## 4. Policy routing (lite is the interactive default)
 
 ```
 repo flags = {uncensored|abliterated keyword} ∪ {publisher unknown} ∪ {repo age < 30d}
@@ -61,7 +61,8 @@ The scanner's judgment never depends on the preset — only which files get judg
 ## 5. Integrations (shipped as docs + optional scripts, not hard deps)
 
 - `hf download` wrapper: download → quarantine → scan → promote (a 20-line wrapper script).
-- `scripts/modelctl.py` (local harness): §1.5 gate calls `ggufguard scan` before `lms load`.
+- Local model runner: call `ggufguard scan` in your load wrapper before handing a file to
+  LM Studio / llama.cpp / oMLX.
 - CI: `ggufguard scan --policy full --report report.json` on any repo that vendors model files.
 
 ## 6. Signature store

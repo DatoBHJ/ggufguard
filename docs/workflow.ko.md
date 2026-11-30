@@ -47,7 +47,7 @@ exit code: 0 clean · 1 suspicious · 2 malicious · 3 파싱 오류 — CI와 �
 6. **시그니처 대조** — 캠페인 시그니처(레포 패턴, 템플릿 마커, 크기 지문).
 7. **판정** — 활성 정책 하에 finding 취합, JSON 리포트 기록, exit code 반환.
 
-## 4. 정책 라우팅(lite 기본, D21에 따름)
+## 4. 정책 라우팅(lite가 대화형 기본값)
 
 ```
 레포 플래그 = {uncensored|abliterated 키워드} ∪ {미지 퍼블리셔} ∪ {레포 나이 <30일}
@@ -60,7 +60,8 @@ exit code: 0 clean · 1 suspicious · 2 malicious · 3 파싱 오류 — CI와 �
 ## 5. 통합점 (하드 의존이 아니라 문서+선택 스크립트로 제공)
 
 - `hf download` 래퍼: 다운로드 → 격리 → 스캔 → 승격(20줄 래퍼 스크립트).
-- `scripts/modelctl.py`(로컬 하네스): §1.5 게이트가 `lms load` 전 `ggufguard scan` 호출.
+- 로컬 모델 러너: LM Studio / llama.cpp / oMLX 에 파일을 넘기기 전에
+  로드 래퍼에서 `ggufguard scan`을 호출한다.
 - CI: 모델 파일을 포함한 레포에서 `ggufguard scan --policy full --report report.json`.
 
 ## 6. 시그니처 저장소
