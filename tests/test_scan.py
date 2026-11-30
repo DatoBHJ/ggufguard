@@ -4,6 +4,7 @@ verification of the size table against known-clean local files (skipif absent)."
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -182,18 +183,21 @@ def test_verify_manifest(tmp_path: Path):
     man.write_text(json.dumps(bad))
     assert verify_manifest(man, d) != []
 
-# --- real-world table verification (skipif absent: local known-clean files) --------
+# --- real-world table verification ------------------------------------------------
+# Optional: point GGUFGUARD_REAL_FILES at real GGUF files on the local disk (os.pathsep
+# separated) to cross-check the size table against actual containers. Kept out of the
+# source tree on purpose: CI should not need, and this repo should not encode, anyone's
+# local model inventory.
 
-REAL_FILES = [
-    Path.home() / ".lmstudio/models/local/Inkling-2-Mini-Uncensored-GGUF/Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
-    Path.home() / ".lmstudio/models/local/Inkling-2-Mini-Uncensored-GGUF/mmproj-Inkling-2-Mini-Uncensored-F16.gguf",
-    Path.home() / ".lmstudio/models/unsloth/GLM-5.3-Flash-GGUF/GLM-5.3-Flash-UD-IQ4_XS-00002-of-00005.gguf",
-]
+def _real_files() -> list[Path]:
+    raw = os.environ.get("GGUFGUARD_REAL_FILES", "")
+    return [Path(x).expanduser() for x in raw.split(os.pathsep) if x.strip()]
 
-@pytest.mark.parametrize("p", REAL_FILES, ids=lambda p: p.name[:40])
-def test_real_clean_files_have_zero_tail(p: Path):
-    if not p.is_file():
-        pytest.skip(f"local file not present: {p}")
+@pytest.mark.parametrize("p", _real_files() or [None], ids=lambda p: p.name[:40] if p else "unset")
+def test_real_clean_files_have_zero_tail(p: Path | None):
+    if p is None:
+        pytest.skip("GGUFGUARD_REAL_FILES not set")
     rep = scan_file(p, policy="full")
     assert rep.meta["tail_bytes"] == 0, rep.to_json()
-    assert rep.verdict in ("clean", "suspicious")  # suspicious allowed only for info-level notes
+    assert rep.meta["accounting"] == "exact"
+    assert rep.verdict in ("clean", "suspicious")  # info-level notes may appear
